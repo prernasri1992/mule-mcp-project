@@ -1,0 +1,15 @@
+#%RAML 1.0 Trait
+usage: Apply to endpoints that require client-id enforcement in headers
+description: |
+  Ensures requests include Client ID and Client Secret in headers.
+headers:
+  client_id:
+    description: Client ID provided in API Manager
+    type: string
+    required: true
+    example: "1234567890abcdef"
+  client_secret:
+    description: Client Secret provided in API Manager
+    type: string
+    required: true
+    example: "abcdef1234567890"

@@ -1,0 +1,38 @@
+#%RAML 1.0
+title: Fun Demo API
+version: v1
+baseUri: http://localhost:8081/api
+
+traits:
+  client-id-enforced: !include /exchange_modules/98a3bdad-b65a-4f0e-8108-a6972a46da16/clientidenforcement-trait/1.0.0/clientidenforcement-trait.raml
+
+/funDemo:
+  get:
+    is: [ client-id-enforced ]
+    description: |
+      Returns the current weather for a city along with a random joke.
+      Requires client_id and client_secret in headers.
+    queryParameters:
+      city:
+        description: Name of the city for which to fetch weather + joke
+        type: string
+        required: true
+        example: "Bengaluru"
+    responses:
+      200:
+        body:
+          application/json:
+            example: |
+              {
+                "city": "Bengaluru",
+                "temperature": "28 °C",
+                "condition": "Clear Sky",
+                "joke": "Why don’t programmers like nature? - It has too many bugs."
+              }
+      401:
+        body:
+          application/json:
+            example: |
+              {
+                "error": "Invalid or missing client credentials"
+              }
